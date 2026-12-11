@@ -11,7 +11,7 @@ spark.sparkContext.setLogLevel("ERROR")
 spark.conf.set("spark.sql.session.timeZone", "UTC")
 
 ES = "http://host.docker.internal:9200"
-INDEX = "haberler_z9"
+INDEX = "haberler_z9_ozel"
 
 
 def request(method, path, data=None, bulk=False):
@@ -47,7 +47,20 @@ except urllib.error.HTTPError as e:
 mapping = {
     "settings": {
         "number_of_shards": 1,
-        "number_of_replicas": 0
+        "number_of_replicas": 0,
+        "analysis": {
+            "filter": {
+                "tr_lower": {"type": "lowercase", "language": "turkish"},
+                "tr_stop": {"type": "stop", "stopwords": "_turkish_"},
+                "tr_stem": {"type": "stemmer", "language": "turkish"}
+            },
+            "analyzer": {
+                "haber_turkce": {
+                    "type": "custom", "tokenizer": "standard",
+                    "filter": ["apostrophe", "tr_lower", "tr_stop", "tr_stem"]
+                }
+            }
+        }
     },
     "mappings": {
         "properties": {
@@ -57,7 +70,7 @@ mapping = {
             "kategori": {"type": "keyword"},
             "baslik": {
                 "type": "text",
-                "analyzer": "turkish",
+                "analyzer": "haber_turkce",
                 "fields": {
                     "standard": {
                         "type": "text",
@@ -67,7 +80,7 @@ mapping = {
             },
             "metin": {
                 "type": "text",
-                "analyzer": "turkish",
+                "analyzer": "haber_turkce",
                 "fields": {
                     "standard": {
                         "type": "text",
@@ -153,7 +166,7 @@ print("\n===== ANALYZER KARSILASTIRMASI =====")
 
 sample = "ihracat ihracattaki ihracatların ihracatımızdan"
 
-for analyzer in ["standard", "turkish"]:
+for analyzer in ["standard", "turkish", "haber_turkce"]:
     result = request(
         "POST",
         "/" + INDEX + "/_analyze",
@@ -168,31 +181,33 @@ for analyzer in ["standard", "turkish"]:
 
 print("\n===== METIN ARAMA KARSILASTIRMASI =====")
 
-for field in ["metin", "metin.standard"]:
-    result = request(
-        "POST",
-        "/" + INDEX + "/_search",
-        {
-            "track_total_hits": True,
-            "size": 3,
-            "query": {
-               "match": {field: "ihracat"}
+for query_text in ["ihracat", "ihracatımızdan"]:
+    print("Sorgu:", json.dumps(query_text, ensure_ascii=True))
+    for field in ["metin", "metin.standard"]:
+        result = request(
+            "POST",
+            "/" + INDEX + "/_search",
+            {
+                "track_total_hits": True,
+                "size": 3,
+                "query": {
+                   "match": {field: query_text}
+                }
             }
-        }
-    )
-
-
-    print("Alan:", field)
-    print("Eslesen haber:", result["hits"]["total"]["value"])
-
-    for hit in result["hits"]["hits"]:
-        print(
-            "Skor:", hit["_score"],
-            "Baslik:", json.dumps(
-                hit["_source"]["baslik"],
-                ensure_ascii=True
-            )
         )
+
+
+        print("Alan:", field)
+        print("Eslesen haber:", result["hits"]["total"]["value"])
+
+        for hit in result["hits"]["hits"]:
+            print(
+                "Skor:", hit["_score"],
+                "Baslik:", json.dumps(
+                    hit["_source"]["baslik"],
+                    ensure_ascii=True
+                )
+            )
 
 print("\n===== KAYNAK BAZINDA AGGREGATION =====")
 
