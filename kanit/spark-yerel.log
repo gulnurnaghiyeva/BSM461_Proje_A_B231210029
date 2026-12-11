@@ -1,0 +1,41 @@
+26/12/11 17:23:57 INFO SparkContext: Running Spark version 3.5.3
+26/12/11 17:23:57 INFO SparkContext: OS info Linux, 6.18.64, amd64
+26/12/11 17:23:57 INFO SparkContext: Java version 21.0.13.1
+26/12/11 17:23:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/11 17:23:58 INFO ResourceUtils: ==============================================================
+26/12/11 17:23:58 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/11 17:23:58 INFO ResourceUtils: ==============================================================
+26/12/11 17:23:58 INFO SparkContext: Submitted application: BSM461-Haber-Batch
+26/12/11 17:23:58 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/11 17:23:58 INFO ResourceProfile: Limiting resource is cpu
+26/12/11 17:23:58 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/11 17:23:58 INFO SecurityManager: Changing view acls to: agent
+26/12/11 17:23:58 INFO SecurityManager: Changing modify acls to: agent
+26/12/11 17:23:58 INFO SecurityManager: Changing view acls groups to: 
+26/12/11 17:23:58 INFO SecurityManager: Changing modify acls groups to: 
+26/12/11 17:23:58 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: agent; groups with view permissions: EMPTY; users with modify permissions: agent; groups with modify permissions: EMPTY
+26/12/11 17:23:58 WARN MacAddressUtil: Failed to find a usable hardware address from the network interfaces; using random bytes: 27:a7:fd:f5:d7:f7:58:d9
+26/12/11 17:23:58 INFO Utils: Successfully started service 'sparkDriver' on port 42837.
+26/12/11 17:23:58 INFO SparkEnv: Registering MapOutputTracker
+26/12/11 17:23:58 INFO SparkEnv: Registering BlockManagerMaster
+26/12/11 17:23:58 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/11 17:23:58 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/11 17:23:58 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/11 17:23:58 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-502b3064-1268-4f61-8b22-58d1cdbc80bc
+26/12/11 17:23:58 INFO MemoryStore: MemoryStore started with capacity 780.0 MiB
+26/12/11 17:23:58 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/11 17:23:58 INFO JettyUtils: Start Jetty 127.0.0.1:4040 for SparkUI
+26/12/11 17:23:58 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/11 17:23:58 INFO Executor: Starting executor ID driver on host localhost
+26/12/11 17:23:58 INFO Executor: OS info Linux, 6.18.64, amd64
+26/12/11 17:23:58 INFO Executor: Java version 21.0.13.1
+26/12/11 17:23:58 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/11 17:23:58 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@417bf558 for default.
+26/12/11 17:23:58 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38743.
+26/12/11 17:23:58 INFO NettyBlockTransferService: Server created on localhost:38743
+26/12/11 17:23:58 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/11 17:23:58 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, localhost, 38743, None)
+26/12/11 17:23:58 INFO BlockManagerMasterEndpoint: Registering block manager localhost:38743 with 780.0 MiB RAM, BlockManagerId(driver, localhost, 38743, None)
+26/12/11 17:23:58 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, localhost, 38743, None)
+26/12/11 17:23:58 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, localhost, 38743, None)
+26/12/11 17:24:09 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors

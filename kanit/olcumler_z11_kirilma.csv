@@ -1,0 +1,10 @@
+bilesen,olcum,deger,birim,notlar
+Z11_A,kesinti_suresi,39,saniye,docker compose stop kafka
+Z11_A,kafka_mttr,17,saniye,start -> topic list yaniti
+Z11_A,gonderilen,5000,olay,100s hiz=50/s acks=all
+Z11_A,kafka_ulasan,5011,mesaj,net_kayip=0 (%0.00)
+Z11_A,spark_okunan,5011,satir,"durum=otomatik_baglandi, fark=0, drop_wm=18"
+Z11_B_ALL,gonderilen,1500,olay,"30s hiz=50/s, t=12s stop, acks=all"
+Z11_B_ALL,kafka_ulasan,601,mesaj,kayip=899 (%59.93)
+Z11_B_0,gonderilen,1500,olay,"30s hiz=50/s, t=12s stop, acks=0"
+Z11_B_0,kafka_ulasan,601,mesaj,kayip=899 (%59.93)

@@ -1,0 +1,20 @@
+bilesen,olcum,deger,birim,notlar
+Z1,olculen_ham_satir,3000000,satir,3M 14 gunluk B231210029 verisi
+Z1,ortalama_olay_bayt,326.4,byte,"min=140, p50=326, p99=354, max=375"
+Z1,gunluk_olay,1728000,olay/gun,20 olay/s * 86400
+Z1,tepe_hiz,80,olay/s,20 olay/s * 4
+Z1,ham_gunluk_hacim,0.564,GB/gun,r*b*86400/1e9
+Z1,ham_30gun_saklama,16.9208,GB,30 gun ham JSON
+Z3,gecerli_kayit_once,2998788,satir,tekillestirme oncesi
+Z3,benzersiz_haber_id,2992820,satir,tekillestirme sonrasi
+Z3,tekrar_haber_id,5968,satir,%0.199 tekrar orani
+Z3,anahtar_kaynak_en_buyuk_pay,46.12,%,en sik=ajans-kuzey
+Z3,anahtar_kaynak_8bolum_max_ort,4.128,oran,"8 bolum=[373322, 0, 1544357, 0, 204264, 1190, 0, 869687]"
+Z3,anahtar_kategori_en_buyuk_pay,25.07,%,en sik=ekonomi
+Z3,anahtar_kategori_8bolum_max_ort,2.776,oran,"8 bolum=[1038637, 576553, 287545, 287916, 0, 289889, 512280, 0]"
+Z3,anahtar_haber_id_en_buyuk_pay,0.0,%,en sik=H00000011
+Z3,anahtar_haber_id_8bolum_max_ort,1.001,oran,"8 bolum=[374402, 374259, 374178, 374589, 373773, 373252, 373746, 374621]"
+Z3,anahtar_kaynak_tuz4_en_buyuk_pay,11.57,%,en sik=ajans-kuzey_3
+Z3,anahtar_kaynak_tuz4_8bolum_max_ort,2.231,oran,"8 bolum=[132482, 479878, 395639, 285291, 504400, 834745, 319217, 41168]"
+Z3,anahtar_kaynak_tuz8_en_buyuk_pay,5.79,%,en sik=ajans-kuzey_3
+Z3,anahtar_kaynak_tuz8_8bolum_max_ort,1.474,oran,"8 bolum=[221509, 265107, 449228, 423783, 503302, 417776, 551328, 160787]"
