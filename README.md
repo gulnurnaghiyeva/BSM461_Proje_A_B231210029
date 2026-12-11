@@ -75,7 +75,7 @@ docker compose cp spark:/tmp/z10_kalite.csv kanit/z10_kalite.csv
 python analiz/z10_grafikler.py
 docker compose exec spark spark-submit --master "local[2]" --conf spark.sql.shuffle.partitions=64 is/z7_delta.py
 docker compose --profile arama up -d
-docker compose exec spark spark-submit --master "local[2]" --conf spark.sql.shuffle.partitions=16 is/z9_elasticsearch.py
+docker compose exec spark spark-submit --master "local[2]" --conf spark.sql.shuffle.partitions=16 is/z9_elasticsearch.py 2>&1 | Tee-Object -FilePath kanit/z9_ozel_analyzer.txt
 docker compose --profile servis up -d
 docker compose exec spark spark-submit --master "local[2]" is/z6_sonuc_aktar.py
 docker compose cp spark:/tmp/z6_sonuclar.json kanit/z6_sonuclar.json
@@ -94,7 +94,7 @@ docker compose exec spark spark-submit --master "local[2]" is/z7_kirilma.py --fo
 docker compose exec spark spark-submit --master "local[2]" is/z7_kirilma.py --format delta --asama kontrol
 ```
 
-Aynı üç komutu parquet biçimiyle tekrarlayın. Kayıtlı deney sentetik range satırlarıyla yapılmıştır. Ayrıntılar ve kanıtlar [Gulnur'un raporunda](rapor/gulnur_bolumleri.md) yer alır. Sonuçlar yerel deneylere aittir; üretim garantisi değildir.
+Aynı üç komutu parquet biçimiyle tekrarlayın. İlk deney sentetik range satırlarıyla yapılmıştır. Grup haber verisiyle tekrar için aynı üç komuta `--veri haber` ekleyin. Delta kontrol çıktısını `kanit/z7_haber_delta.txt`, Parquet kontrol çıktısını `kanit/z7_haber_parquet.txt` dosyasına kaydedin. Her iki haber deneyinde de 10.000 orijinal satır okunmuştur; kesintinin yazma aşaması doğrulanmamıştır. Ayrıntılar ve kanıtlar [Gulnur'un raporunda](rapor/gulnur_bolumleri.md) yer alır. Sonuçlar yerel deneylere aittir; üretim garantisi değildir.
 
 ### Yapay zekâ kullanımı
 
