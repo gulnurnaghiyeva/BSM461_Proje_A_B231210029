@@ -1,0 +1,56 @@
+[
+  {
+    "kategori": "teknoloji",
+    "haber_sayisi": 288361,
+    "durum": "onaylandi",
+    "_id": "teknoloji"
+  },
+  {
+    "kategori": "spor",
+    "haber_sayisi": 288725,
+    "durum": "onaylandi",
+    "_id": "spor"
+  },
+  {
+    "kategori": "ekonomi",
+    "haber_sayisi": 750276,
+    "durum": "onaylandi",
+    "_id": "ekonomi"
+  },
+  {
+    "kategori": "dünya",
+    "haber_sayisi": 288628,
+    "durum": "onaylandi",
+    "_id": "dünya"
+  },
+  {
+    "kategori": "eğitim",
+    "haber_sayisi": 287828,
+    "durum": "onaylandi",
+    "_id": "eğitim"
+  },
+  {
+    "kategori": "sağlık",
+    "haber_sayisi": 287916,
+    "durum": "onaylandi",
+    "_id": "sağlık"
+  },
+  {
+    "kategori": "gündem",
+    "haber_sayisi": 287545,
+    "durum": "onaylandi",
+    "_id": "gündem"
+  },
+  {
+    "kategori": "kültür",
+    "haber_sayisi": 512280,
+    "durum": "onaylandi",
+    "_id": "kültür"
+  },
+  {
+    "kategori": "bilinmiyor",
+    "haber_sayisi": 1261,
+    "durum": "onaylandi",
+    "_id": "bilinmiyor"
+  }
+]
