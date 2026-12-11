@@ -152,7 +152,7 @@ docker compose cp spark:/tmp/z6_sonuclar.json kanit/z6_sonuclar.json
 python analiz/z6_mongodb.py
 ```
 
-Elasticsearch bağlantısı Docker Desktop üzerindeki host.docker.internal adresini kullanır. MongoDB yerel 27017 portundan erişilir. Z9 kendi deney indeksini silip yeniden oluşturur; Z7 kendi Delta önekine overwrite yazar. Yeniden çalıştırmada Delta sürüm numaraları artabilir.
+Elasticsearch bağlantısı Compose ağında elasticsearch:9200 adresini kullanır. MongoDB yerel 27017 portundan erişilir. Z9 kendi deney indeksini silip yeniden oluşturur; Z7 kendi Delta önekine overwrite yazar. Yeniden çalıştırmada Delta sürüm numaraları artabilir.
 
 ### Z7/Z11 kesinti deneyi
 
@@ -173,3 +173,5 @@ ChatGPT kod taslakları, hata giderme, rapor düzenleme ve GitHub incelemesi iç
 ## Başlangıç Kiti
 
 [BSM461 Proje Kiti](https://github.com/sumeyyekaynak/bsm461-proje-kit)
+
+Linux terminalinde PowerShell örneğindeki `Tee-Object -FilePath` yerine `tee` kullanılır. Z6 önce Z7 kategori özetinin yazılmasını gerektirir. Z9 ham haberlerden kendi örneklemini seçer.
