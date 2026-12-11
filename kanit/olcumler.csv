@@ -53,3 +53,85 @@ CRC32 simülasyon,kategori_en_buyuk_pay,oran,0.25069,1
 CRC32 simülasyon,kategori_max_ortalama,oran,3.6850853333333333,1
 CRC32 simülasyon,haber_id_en_buyuk_pay,oran,0.000404,1
 CRC32 simülasyon,haber_id_max_ortalama,oran,1.002768,1
+Spark S3,ham_satir,kayıt,3000000,1
+Spark S3,okuma_json,s,2.5415763830005744,1
+Spark S3,ekonomi_json,kayıt,752070,1
+Spark S3,okuma_snappy,s,0.8595861610010616,1
+Spark S3,ekonomi_snappy,kayıt,752070,1
+Spark S3,okuma_zstd,s,0.7533291420004389,1
+Spark S3,ekonomi_zstd,kayıt,752070,1
+Spark S3,okuma_gzip,s,0.6080877759995928,1
+Spark S3,ekonomi_gzip,kayıt,752070,1
+Spark S3,okuma_snappy,s,0.6428467060013645,2
+Spark S3,okuma_zstd,s,0.6824039430011908,2
+Spark S3,okuma_gzip,s,0.49575929999991786,2
+Spark S3,okuma_json,s,1.847820656001204,2
+Spark S3,okuma_zstd,s,0.6766388189989812,3
+Spark S3,okuma_gzip,s,0.5658394620004401,3
+Spark S3,okuma_json,s,1.7829102169998805,3
+Spark S3,okuma_snappy,s,0.43069043600007717,3
+Spark S3,dosya_json,dosya,14,1
+Spark S3,boyut_json,bayt,982248376,1
+Spark S3,dosya_snappy,dosya,21,1
+Spark S3,boyut_snappy,bayt,124590285,1
+Spark S3,dosya_zstd,dosya,21,1
+Spark S3,boyut_zstd,bayt,70472541,1
+Spark S3,dosya_gzip,dosya,21,1
+Spark S3,boyut_gzip,bayt,61585875,1
+Spark S3,temiz_dosya,dosya,15,1
+Spark S3,temiz_boyut,bayt,120480903,1
+Spark S3,temiz_satir,kayıt,2992820,1
+Spark S3,join_merge,s,1.769142973000271,1
+Spark S3,join_broadcast,s,0.7101364280006237,1
+Spark S3,join_broadcast,s,1.057356642000741,2
+Spark S3,join_merge,s,0.9754576759987685,2
+Spark S3,join_merge,s,1.2249352769995312,3
+Spark S3,join_broadcast,s,0.33285281600001326,3
+Z1,olculen_ham_satir,satir,3000000,1
+Z1,ortalama_olay_bayt,byte,326.4,1
+Z1,gunluk_olay,olay/gun,1728000,1
+Z1,tepe_hiz,olay/s,80,1
+Z1,ham_gunluk_hacim,GB/gun,0.564,1
+Z1,ham_30gun_saklama,GB,16.9208,1
+Z3,gecerli_kayit_once,satir,2998788,1
+Z3,benzersiz_haber_id,satir,2992820,1
+Z3,tekrar_haber_id,satir,5968,1
+Z3,anahtar_kaynak_en_buyuk_pay,%,46.12,1
+Z3,anahtar_kaynak_8bolum_max_ort,oran,4.128,1
+Z3,anahtar_kategori_en_buyuk_pay,%,25.07,1
+Z3,anahtar_kategori_8bolum_max_ort,oran,2.776,1
+Z3,anahtar_haber_id_en_buyuk_pay,%,0.0,1
+Z3,anahtar_haber_id_8bolum_max_ort,oran,1.001,1
+Z3,anahtar_kaynak_tuz4_en_buyuk_pay,%,11.57,1
+Z3,anahtar_kaynak_tuz4_8bolum_max_ort,oran,2.231,1
+Z3,anahtar_kaynak_tuz8_en_buyuk_pay,%,5.79,1
+Z3,anahtar_kaynak_tuz8_8bolum_max_ort,oran,1.474,1
+Z8,wm_kart_gonderilen,olay,7500,1
+Z8,wm_kart_kafka_toplam,mesaj,7517,1
+Z8,wm_kart_spark_giren,satir,7517,1
+Z8,wm_kart_wm_dusurulen,satir,33,1
+Z8,wm_kart_s3_kapali_adet,olay,3005,1
+Z8,wm_30_gonderilen,olay,7500,1
+Z8,wm_30_kafka_toplam,mesaj,7521,1
+Z8,wm_30_spark_giren,satir,7521,1
+Z8,wm_30_wm_dusurulen,satir,1074,1
+Z8,wm_30_s3_kapali_adet,olay,3778,1
+Z8_CHK,gonderilen,olay,6500,1
+Z8_CHK,kafka_toplam,mesaj,6513,1
+Z8_CHK,kosu1_okunan,satir,1856,1
+Z8_CHK,kosu2_okunan,satir,4657,1
+Z8_CHK,toplam_okunan,satir,6513,1
+Z8_CHK,s3_kapali_adet,olay,2368,1
+Z8_CHK,s3_mukerrer_satir,satir,0,1
+Z11_A,kesinti_suresi,saniye,39,1
+Z11_A,kafka_mttr,saniye,17,1
+Z11_A,gonderilen,olay,5000,1
+Z11_A,kafka_ulasan,mesaj,5011,1
+Z11_A,spark_okunan,satir,5011,1
+Z11_B_ALL,gonderilen,olay,1500,1
+Z11_B_ALL,kafka_ulasan,mesaj,601,1
+Z11_B_0,gonderilen,olay,1500,1
+Z11_B_0,kafka_ulasan,mesaj,601,1
+MongoDB,kategori_sorgusu_p99,ms,2.6254,200
+MongoDB,en_yogun_3_kategori_p99,ms,2.3979,200
+MongoDB,tum_kategoriler_p99,ms,7.1236,200

@@ -10,7 +10,7 @@ spark = SparkSession.builder \
 spark.sparkContext.setLogLevel("ERROR")
 spark.conf.set("spark.sql.session.timeZone", "UTC")
 
-ES = "http://host.docker.internal:9200"
+ES = "http://elasticsearch:9200"
 INDEX = "haberler_z9_ozel"
 
 
