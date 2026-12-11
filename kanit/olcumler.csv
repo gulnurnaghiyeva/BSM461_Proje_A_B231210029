@@ -1,0 +1,55 @@
+deney,olcut,birim,sonuc,tekrar
+Spark yerel,ham_satir,kayıt,3000000,1
+Spark yerel,okuma_json,s,1.943573387000015,1
+Spark yerel,ekonomi_json,kayıt,752070,1
+Spark yerel,okuma_snappy,s,0.36582565100002284,1
+Spark yerel,ekonomi_snappy,kayıt,752070,1
+Spark yerel,okuma_zstd,s,0.23043509299998277,1
+Spark yerel,ekonomi_zstd,kayıt,752070,1
+Spark yerel,okuma_gzip,s,0.19644505700000536,1
+Spark yerel,ekonomi_gzip,kayıt,752070,1
+Spark yerel,okuma_snappy,s,0.24818944799994824,2
+Spark yerel,okuma_zstd,s,0.15749565900000562,2
+Spark yerel,okuma_gzip,s,0.1954841750000469,2
+Spark yerel,okuma_json,s,1.556236308999928,2
+Spark yerel,okuma_zstd,s,0.1621546380000609,3
+Spark yerel,okuma_gzip,s,0.13489599500007898,3
+Spark yerel,okuma_json,s,1.6274893940000084,3
+Spark yerel,okuma_snappy,s,0.16116585499992198,3
+Spark yerel,dosya_json,dosya,14,1
+Spark yerel,boyut_json,bayt,982248376,1
+Spark yerel,dosya_snappy,dosya,14,1
+Spark yerel,boyut_snappy,bayt,124609488,1
+Spark yerel,dosya_zstd,dosya,14,1
+Spark yerel,boyut_zstd,bayt,70420916,1
+Spark yerel,dosya_gzip,dosya,14,1
+Spark yerel,boyut_gzip,bayt,61531802,1
+Spark yerel,temiz_dosya,dosya,15,1
+Spark yerel,temiz_boyut,bayt,120532454,1
+Spark yerel,temiz_satir,kayıt,2992820,1
+Spark yerel,join_merge,s,1.4674414309999975,1
+Spark yerel,join_broadcast,s,0.7552878779999901,1
+Spark yerel,join_broadcast,s,0.613511274000075,2
+Spark yerel,join_merge,s,1.3624999549999757,2
+Spark yerel,join_merge,s,1.3498528290000422,3
+Spark yerel,join_broadcast,s,0.43345524499989097,3
+Ham kalite,satir,kayıt,3000000,1
+Ham kalite,eksik_alanli,kayıt,2965,1
+Ham kalite,bos_degerli,kayıt,3111,1
+Ham kalite,tekrar_id_fazlasi,kayıt,5968,1
+Ham kalite,etkilenen_satir,kayıt,12024,1
+Ham kalite,gecersiz_haber_id,kayıt,1212,1
+Ham kalite,gecersiz_kaynak,kayıt,1196,1
+Ham kalite,gecersiz_baslik,kayıt,1214,1
+Ham kalite,gecersiz_metin,kayıt,1188,1
+Ham kalite,gecersiz_kategori,kayıt,1266,1
+Parquet eksik dosya,kontrol,kayıt,641303,1
+Parquet eksik dosya,kesinti,kayıt,427507,1
+Parquet eksik dosya,geri_yukleme,kayıt,641303,1
+Parquet eksik dosya,eksik_satir,kayıt,213796,1
+CRC32 simülasyon,kaynak_en_buyuk_pay,oran,0.4611423333333333,1
+CRC32 simülasyon,kaynak_max_ortalama,oran,3.6891386666666666,1
+CRC32 simülasyon,kategori_en_buyuk_pay,oran,0.25069,1
+CRC32 simülasyon,kategori_max_ortalama,oran,3.6850853333333333,1
+CRC32 simülasyon,haber_id_en_buyuk_pay,oran,0.000404,1
+CRC32 simülasyon,haber_id_max_ortalama,oran,1.002768,1

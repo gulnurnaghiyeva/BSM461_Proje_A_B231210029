@@ -1,0 +1,10 @@
+{
+  "ortam": "yerel Spark, izole Parquet kopyası",
+  "dosya": "part-00000-bb8c74c2-bbd8-4929-bebc-498e2df2abb4.c000.snappy.parquet",
+  "tarih_bolumu": "tarih=2026-11-29",
+  "parca": 3,
+  "kontrol": 641303,
+  "kesinti": 427507,
+  "geri_yukleme": 641303,
+  "eksik_satir": 213796
+}
