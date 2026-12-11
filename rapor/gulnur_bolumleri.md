@@ -1,0 +1,130 @@
+## Z10 – Veri Kalitesi, KVKK ve Görselleştirme
+
+### 1. Veri kalitesi analizi
+
+B231210029 grup koduyla üretilen 3.000.000 haber kaydı, S3 nesne depolama sistemi üzerinden Apache Spark kullanılarak analiz edilmiştir. Veri setindeki eksik alanlar, geçersiz zaman bilgileri ve tekrarlanan haber kimlikleri incelenmiştir.
+
+### 2. Veri temizleme kararları
+
+| Veri kalitesi problemi | Kayıt sayısı | Temizleme kararı |
+|---|---:|---|
+| Eksik haber kimliği | 1.212 | Kayıt elenir. |
+| Eksik olay zamanı | 0 | Kayıt elenir. |
+| Geçersiz zaman | 0 | Kayıt elenir. |
+| Eksik kaynak | 1.196 | Bilinmiyor olarak işaretlenir. |
+| Eksik kategori | 1.266 | Bilinmiyor olarak işaretlenir. |
+| Eksik başlık | 1.214 | Metin aramasında dikkate alınmaz. |
+| Eksik metin | 1.188 | Metin aramasında dikkate alınmaz. |
+| Tekrarlanan haber | 5.968 | Haber kimliğine göre tekrarlar elenir. |
+
+Eksik alan sayıları ham veri üzerinden hesaplanmıştır. Bir kayıt birden fazla eksik alan içerebilir. Bu nedenle eksik alan sayılarının toplamı, elenen kayıt sayısını ifade etmemektedir.
+
+### 3. Temizleme sonuçları
+
+- Başlangıç kayıt sayısı: 3.000.000
+- Geçersiz olduğu için elenen kayıt: 1.212
+- Tekrar nedeniyle elenen kayıt: 5.968
+- Toplam elenen kayıt: 7.180
+- Temizleme kriterlerini karşılayan kayıt: 2.992.820
+- Korunan kayıt oranı: %99,7607
+- Elenen kayıt oranı: %0,2393
+
+Ham veriler değiştirilmeden temizleme işleminin sonuçları ölçülmüştür.
+
+### 4. Görselleştirme ve bulgular
+
+![Alanlara göre eksik veri sayıları](../kanit/z10_eksik_veriler.png)
+
+**Grafik 1:** Eksik veri sayıları incelendiğinde en fazla eksikliğin 1.266 kayıt ile kategori alanında bulunduğu görülmektedir. Olay zamanı alanında ise eksik değer tespit edilmemiştir.
+
+![Elenen kayıtların nedenleri](../kanit/z10_temizleme.png)
+
+**Grafik 2:** Elenen kayıtların yaklaşık %83,12'si tekrarlanan haberlerden, %16,88'i ise geçersiz kayıtlardan oluşmaktadır. Bu sonuç, haber kimliğine dayalı tekrar kontrolünün veri kalitesi açısından önemini göstermektedir.
+
+### 5. KVKK değerlendirmesi
+
+Projede sentetik haber verileri kullanılmaktadır. Veri şemasında doğrudan kişisel kimlik bilgilerine ayrılmış alanlar bulunmamaktadır. Ancak gerçek haber metinlerinin kullanılması durumunda kişisel verilerin bulunabileceği dikkate alınmalıdır.
+
+Bu kapsamda aşağıdaki önlemler önerilmektedir:
+
+- Kişisel verilerin anonimleştirilmesi veya maskelenmesi.
+- Gereksiz kişisel verilerin toplanmaması.
+- Yetkilendirme ve erişim kontrolünün uygulanması.
+- Ham verilerin senaryo gereği 30 gün saklanması.
+- Saklama süresi sonunda gerekli silme işlemlerinin gerçekleştirilmesi.
+- Gerçek kişisel verilerin herkese açık GitHub deposunda paylaşılmaması.
+
+### 6. Karşılaşılan teknik sorun ve çözümü
+
+İlk Spark çalıştırmasında bellek yetersizliği nedeniyle SparkOutOfMemoryError hatası alınmıştır. Eş zamanlı işlem sayısı ikiye düşürülmüş ve shuffle bölüm sayısı 64 olarak belirlenmiştir. Bu düzenlemenin ardından 3 milyon kaydın tamamı başarıyla analiz edilmiştir.
+
+### 7. Kanıt dosyaları
+
+- `is/z10_veri_kalitesi.py`
+- `analiz/z10_grafikler.py`
+- `kanit/z10_kalite.csv`
+- `kanit/z10_eksik_veriler.png`
+- `kanit/z10_temizleme.png`
+
+
+## Z7 – Delta Lake, Sürüm Yönetimi ve Time Travel
+
+### 1. Delta Lake tablosunun oluşturulması
+
+B231210029 grup koduyla üretilen 3.000.000 haber kaydı Apache Spark ile temizlenmiştir. Temizleme sonucunda elde edilen 2.992.820 haber kaydı kategori bazında gruplandırılarak `s3a://tablolar/haber_z7` adresinde Delta Lake formatında saklanmıştır.
+
+### 2. Sürüm yönetimi ve Time Travel
+
+İlk yazma işlemi sonrasında kategori özetlerinin durum alanı güncellenerek ikinci bir tablo sürümü oluşturulmuştur.
+
+| Sürüm | İşlem | Durum |
+|---|---|---|
+| 0 | WRITE | ilk_surum |
+| 1 | UPDATE | onaylandi |
+
+Delta History kullanılarak işlem geçmişi görüntülenmiştir. Time Travel özelliği ile versionAsOf parametresi kullanılarak her iki sürüm ayrı ayrı okunmuştur.
+
+Her iki sürümde de kategori bazındaki haber sayıları korunmuş, yalnızca durum alanı değişmiştir. Böylece geçmiş tablo sürümlerine erişilebildiği deneysel olarak doğrulanmıştır.
+
+### 3. Kesintili yazma deneyi
+
+Delta Lake ve normal Parquet formatlarının veri bütünlüğü açısından karşılaştırılması amacıyla kontrollü bir deney gerçekleştirilmiştir.
+
+Her iki formatta 10.000 başlangıç kaydı oluşturulmuştur. Ardından 1.000.000 yeni kayıtla overwrite işlemi başlatılmış ve yazma sırasında Ctrl+C ile kesinti uygulanmıştır.
+
+| Ölçüt | Delta Lake | Parquet |
+|---|---|---|
+| Başlangıç kayıt sayısı | 10.000 | 10.000 |
+| Kesinti sonrası okuma | Başarılı | Başarısız |
+| Okunabilen eski kayıt | 10.000 | Belirlenemedi |
+| Veri bütünlüğü | Korundu | Korunamadı |
+
+Parquet tablosunda UNABLE_TO_INFER_SCHEMA hatası alınmıştır. Delta Lake tablosunda ise 10.000 orijinal kayıt eksiksiz okunmuştur.
+
+Delta Lake, işlem günlüğü ve atomik commit mekanizması sayesinde tamamlanmamış yazma işlemlerini geçerli tablo sürümüne dahil etmemektedir. Normal Parquet formatında aynı işlem yönetimi mekanizması bulunmadığından kesintili overwrite işlemi tablonun okunamaz hale gelmesine neden olabilmektedir.
+
+### 4. Kanıt dosyaları
+
+- is/z7_delta.py
+- is/z7_kirilma.py
+- kanit/z7_delta_history.txt
+- kanit/z7_delta_kirilma.txt
+- kanit/z7_parquet_kirilma.txt
+
+## Z11 – Kırılma Noktası: Depolama Katmanında Yazma Kesintisi
+
+**Sorumlu:** Gulnur Naghiyeva
+
+**Kırılma noktası:** Spark tarafından nesne depolama sistemine yapılan yazma işleminin kesintiye uğraması.
+
+**Deney yöntemi:** Delta Lake ve Parquet tablolarında overwrite işlemi başlatılmış ve işlem tamamlanmadan kesinti uygulanmıştır.
+
+**Belirti:** Parquet tablosunun kesinti sonrasında okunamaması.
+
+**Tespit yöntemi:** Spark okuma işlemi, kayıt sayısı kontrolü ve hata mesajlarının incelenmesi.
+
+**Deney sonucu:** Delta Lake 10.000 orijinal kaydı korurken Parquet tablosunda şema çıkarım hatası oluşmuştur.
+
+**Önerilen çözüm:** Kritik tablolarda Delta Lake kullanılması, işlem geçmişinin izlenmesi, düzenli veri bütünlüğü kontrollerinin gerçekleştirilmesi ve başarısız işlemlerin kontrollü şekilde yeniden çalıştırılması.
+
+**Sınırlılık:** Deney yerel Docker ortamında gerçekleştirilmiştir. Kesinti sonrasındaki tablo okunabilirliği ölçülmüş, fiziksel dosya kaybı ve üretim ortamındaki kurtarma süresi ayrıca ölçülmemiştir.
