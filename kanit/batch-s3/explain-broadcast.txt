@@ -1,0 +1,91 @@
+== Physical Plan ==
+* Project (15)
++- Window (14)
+   +- * Sort (13)
+      +- Exchange (12)
+         +- * HashAggregate (11)
+            +- Exchange (10)
+               +- * HashAggregate (9)
+                  +- * Project (8)
+                     +- * BroadcastHashJoin LeftOuter BuildRight (7)
+                        :- * Project (3)
+                        :  +- * ColumnarToRow (2)
+                        :     +- Scan parquet  (1)
+                        +- BroadcastExchange (6)
+                           +- * Filter (5)
+                              +- Scan csv  (4)
+
+
+(1) Scan parquet 
+Output [3]: [kaynak#384, kategori#385, tarih#388]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/haber]
+ReadSchema: struct<kaynak:string,kategori:string>
+
+(2) ColumnarToRow [codegen id : 2]
+Input [3]: [kaynak#384, kategori#385, tarih#388]
+
+(3) Project [codegen id : 2]
+Output [2]: [kaynak#384, kategori#385]
+Input [3]: [kaynak#384, kategori#385, tarih#388]
+
+(4) Scan csv 
+Output [3]: [kaynak#29, tur#30, sehir#31]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/haber/kaynaklar.csv]
+PushedFilters: [IsNotNull(kaynak)]
+ReadSchema: struct<kaynak:string,tur:string,sehir:string>
+
+(5) Filter [codegen id : 1]
+Input [3]: [kaynak#29, tur#30, sehir#31]
+Condition : isnotnull(kaynak#29)
+
+(6) BroadcastExchange
+Input [3]: [kaynak#29, tur#30, sehir#31]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=889]
+
+(7) BroadcastHashJoin [codegen id : 2]
+Left keys [1]: [kaynak#384]
+Right keys [1]: [kaynak#29]
+Join type: LeftOuter
+Join condition: None
+
+(8) Project [codegen id : 2]
+Output [4]: [kaynak#384, kategori#385, tur#30, sehir#31]
+Input [5]: [kaynak#384, kategori#385, kaynak#29, tur#30, sehir#31]
+
+(9) HashAggregate [codegen id : 2]
+Input [4]: [kaynak#384, kategori#385, tur#30, sehir#31]
+Keys [4]: [kaynak#384, tur#30, sehir#31, kategori#385]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#518L]
+Results [5]: [kaynak#384, tur#30, sehir#31, kategori#385, count#519L]
+
+(10) Exchange
+Input [5]: [kaynak#384, tur#30, sehir#31, kategori#385, count#519L]
+Arguments: hashpartitioning(kaynak#384, tur#30, sehir#31, kategori#385, 8), ENSURE_REQUIREMENTS, [plan_id=895]
+
+(11) HashAggregate [codegen id : 3]
+Input [5]: [kaynak#384, tur#30, sehir#31, kategori#385, count#519L]
+Keys [4]: [kaynak#384, tur#30, sehir#31, kategori#385]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#502L]
+Results [5]: [kaynak#384, tur#30, sehir#31, kategori#385, count(1)#502L AS count#503L]
+
+(12) Exchange
+Input [5]: [kaynak#384, tur#30, sehir#31, kategori#385, count#503L]
+Arguments: hashpartitioning(kaynak#384, 8), ENSURE_REQUIREMENTS, [plan_id=899]
+
+(13) Sort [codegen id : 4]
+Input [5]: [kaynak#384, tur#30, sehir#31, kategori#385, count#503L]
+Arguments: [kaynak#384 ASC NULLS FIRST], false, 0
+
+(14) Window
+Input [5]: [kaynak#384, tur#30, sehir#31, kategori#385, count#503L]
+Arguments: [sum(count#503L) windowspecdefinition(kaynak#384, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#511L], [kaynak#384]
+
+(15) Project [codegen id : 5]
+Output [6]: [kaynak#384, tur#30, sehir#31, kategori#385, count#503L, (cast(count#503L as double) / cast(_we0#511L as double)) AS pay#510]
+Input [6]: [kaynak#384, tur#30, sehir#31, kategori#385, count#503L, _we0#511L]
+
+

@@ -1,0 +1,43 @@
+== Physical Plan ==
+* HashAggregate (6)
++- Exchange (5)
+   +- * HashAggregate (4)
+      +- * Project (3)
+         +- * Filter (2)
+            +- Scan json  (1)
+
+
+(1) Scan json 
+Output [2]: [kaynak#2, kategori#3]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/haber]
+PushedFilters: [IsNotNull(kategori), EqualTo(kategori,ekonomi)]
+ReadSchema: struct<kaynak:string,kategori:string>
+
+(2) Filter [codegen id : 1]
+Input [2]: [kaynak#2, kategori#3]
+Condition : (isnotnull(kategori#3) AND (kategori#3 = ekonomi))
+
+(3) Project [codegen id : 1]
+Output [1]: [kaynak#2]
+Input [2]: [kaynak#2, kategori#3]
+
+(4) HashAggregate [codegen id : 1]
+Input [1]: [kaynak#2]
+Keys [1]: [kaynak#2]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#131L]
+Results [2]: [kaynak#2, count#132L]
+
+(5) Exchange
+Input [2]: [kaynak#2, count#132L]
+Arguments: hashpartitioning(kaynak#2, 8), ENSURE_REQUIREMENTS, [plan_id=100]
+
+(6) HashAggregate [codegen id : 2]
+Input [2]: [kaynak#2, count#132L]
+Keys [1]: [kaynak#2]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#127L]
+Results [2]: [kaynak#2, count(1)#127L AS count#128L]
+
+
