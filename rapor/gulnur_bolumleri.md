@@ -180,3 +180,100 @@ Aynı veri setinde ihracat kelimesi kullanılarak match sorgusu gerçekleştiril
 | Standard analyzer | 0 |
 
 Türkçe analizör, ihracat kelimesinin farklı eklerle kullanıldığı haber
+
+## Z6 – MongoDB ve Servis Deposu
+
+### 1. Servis deposu seçimi
+
+Apache Spark ile hesaplanan haber analizlerinin düşük gecikmeyle sorgulanabilmesi amacıyla MongoDB 7.0.50 kullanılmıştır.
+
+3.000.000 ham haber kaydının temizlenmesi sonucunda elde edilen 2.992.820 habere ait kategori özetleri Delta Lake üzerinden okunarak MongoDB'ye aktarılmıştır.
+
+MongoDB içerisinde `haber_analitigi` veri tabanı ve `kategori_ozetleri_z6` koleksiyonu oluşturulmuştur. Koleksiyona toplam dokuz kategori özeti yazılmıştır.
+
+### 2. Erişim desenleri
+
+Senaryo kartında servis sorguları için p99 gecikme sınırı 200 ms olarak belirlenmiştir.
+
+| Sorgu | Kullanım amacı | Öngörülen sıklık | p99 hedefi |
+|---|---|---|---:|
+| Kategori sorgusu | Belirli kategorinin haber sayısını öğrenmek | Kullanıcı isteğinde | 200 ms |
+| En yoğun üç kategori | Gündemdeki yoğun kategorileri göstermek | Dakikada bir | 200 ms |
+| Tüm kategoriler | Genel haber dağılımını görüntülemek | Pano açılışında | 200 ms |
+
+Sorgu sıklıkları uygulama tasarımı kapsamında önerilmiştir; gerçek kullanıcı trafiğinden ölçülmemiştir.
+
+### 3. Veri modeli
+
+Belge tabanlı veri modeli tercih edilmiştir. Her kategoriye ait bilgiler tek belge içerisinde saklanmaktadır.
+
+Örnek belge:
+
+```json
+{
+    "_id": "ekonomi",
+    "kategori": "ekonomi",
+    "haber_sayisi": 750276,
+    "durum": "onaylandi"
+}
+```
+
+Kategoriye ait bilgiler birlikte sorgulandığından referans kullanmak yerine aynı belge içerisinde saklama yaklaşımı tercih edilmiştir. Böylece ek bir koleksiyon sorgusuna ihtiyaç duyulmamaktadır.
+
+Kategori adı benzersiz belge anahtarı olarak kullanılmıştır. Upsert yöntemi sayesinde aynı kategori yeniden yazıldığında yeni bir belge oluşturmak yerine mevcut belge güncellenmektedir.
+
+Haber sayısına göre azalan sıralama indeksi oluşturulmuştur.
+
+### 4. Shard anahtarı ve dağıtım riski
+
+Mevcut sistem tek düğümlü MongoDB ortamında çalışmaktadır. Fiziksel sharding uygulanmamıştır.
+
+Sistem büyüdüğünde ve tarihsel kategori özetleri tutulduğunda kategori ve zaman bilgisinden oluşturulan benzersiz belge kimliğinin hash değeri üzerinden dağıtım yapılması değerlendirilebilir.
+
+Yalnızca monoton artan tarih veya sıra numarasının shard anahtarı olarak kullanılması, yeni kayıtların belirli bir shard üzerinde yoğunlaşmasına ve sıcak nokta oluşmasına neden olabilir.
+
+Yalnızca kategori alanının kullanılması da düşük kategori çeşitliliği ve dengesiz dağılım nedeniyle ölçeklenebilirliği sınırlayabilir.
+
+Hash tabanlı dağıtım yükün dengelenmesine yardımcı olurken tarih aralığı sorgularının birden fazla shard'a yönlendirilmesi gerekebilir.
+
+### 5. Performans ölçümü
+
+Her sorgu için önce 10 ısınma sorgusu, ardından 200 ölçüm sorgusu çalıştırılmıştır. Toplam 600 gecikme ölçümü gerçekleştirilmiştir.
+
+| Sorgu | Ortalama (ms) | p99 (ms) | Hedef (ms) | Sonuç |
+|---|---:|---:|---:|---|
+| Kategori sorgusu | 1,3476 | 2,6254 | 200 | Başarılı |
+| En yoğun üç kategori | 1,3038 | 2,3979 | 200 | Başarılı |
+| Tüm kategoriler | 1,6398 | 7,1236 | 200 | Başarılı |
+
+Bütün sorgular senaryo kartındaki gecikme hedefini karşılamıştır. En yüksek p99 gecikmesi 7,1236 ms olarak ölçülmüştür.
+
+### 6. Analiz sonuçları
+
+MongoDB üzerinden yapılan sorguda en fazla haber yayımlanan üç kategori belirlenmiştir.
+
+| Kategori | Haber sayısı |
+|---|---:|
+| Ekonomi | 750.276 |
+| Kültür | 512.280 |
+| Spor | 288.725 |
+
+### 7. Alternatif teknolojiler ve seçim gerekçesi
+
+Redis, düşük gecikmeli önbellekleme işlemlerinde kullanılabilir. PostgreSQL ise ilişkisel veri modeli ve karmaşık ilişkisel sorgular için uygun bir alternatiftir.
+
+Bu projede hazır analiz sonuçlarının bağımsız belgeler şeklinde saklanması, esnek veri modeli, indeksleme ve upsert desteği nedeniyle MongoDB tercih edilmiştir.
+
+### 8. Sonuç ve sınırlılıklar
+
+MongoDB, yerel deney ortamında servis sorgularının gecikme hedefini karşılamıştır.
+
+Ölçümler dokuz özet belge, tek istemci ve tek düğümlü MongoDB ortamında gerçekleştirilmiştir. Yüksek eşzamanlı kullanıcı trafiği, dağıtık küme performansı ve alternatif veri tabanlarının performansı ölçülmemiştir.
+
+### 9. Kanıt dosyaları
+
+- is/z6_sonuc_aktar.py
+- analiz/z6_mongodb.py
+- kanit/z6_sonuclar.json
+- kanit/z6_mongodb.txt
+- kanit/z6_mongodb_olcumler.csv
