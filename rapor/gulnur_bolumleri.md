@@ -125,6 +125,17 @@ Delta Lake, işlem günlüğü ve atomik commit mekanizması sayesinde tamamlanm
 - kanit/z7_delta_kirilma.txt
 - kanit/z7_parquet_kirilma.txt
 
+### 5. Grup haber verisiyle ek kesinti deneyi
+
+Ham haber veri setinden 10.000 geçerli başlangıç satırı ve 1.000.000 satırlık hedef yazma işlemi kullanılmıştır. Önceki range deneyinden ayrı S3 önekleri kullanılmıştır.
+
+| Kesinti sonrası gözlem | Delta | Parquet |
+|---|---:|---:|
+| Okunabilen satır | 10000 | 10000 |
+| Orijinal durumlu satır | 10000 | 10000 |
+
+Her iki biçimde de başlangıç tablosu okunabilir kalmıştır. Kesintinin fiziksel dosya değişikliklerinden önce gerçekleşmiş olması mümkündür; yazmanın hangi aşamasında kesildiği doğrulanmamıştır. Bu nedenle bu tekrar tek başına atomiklik farkını kanıtlamaz. Önceki sentetik deneyde Parquet okuma hatası gözlenmişti. İki deney birlikte raporlanmıştır. Yeni kanıtlar: `kanit/z7_haber_delta.txt`, `kanit/z7_haber_parquet.txt`.
+
 ## Z11 – Kırılma Noktası: Depolama Katmanında Yazma Kesintisi
 
 **Sorumlu:** Gulnur Naghiyeva
@@ -218,6 +229,17 @@ Türkçe analizör bu sorguda daha geniş eşleşme sağlamıştır. Kullanılan
 
 - `is/z9_elasticsearch.py`
 - `kanit/z9_elasticsearch.txt`
+
+### 8. Özel Türkçe analizör ile doğrulama deneyi
+
+Yeni deneyde `haber_turkce` adlı özel analizör tanımlanmıştır. Standard tokenizer, apostrophe, Türkçe lowercase, Türkçe stop ve Türkçe stemmer filtreleri kullanılmıştır. Ayrı deney indeksinde 10.000 kayıt başarıyla indekslenmiş, hata sayısı sıfır olmuştur.
+
+| Sorgu | Özel Türkçe analizör | Standard analizör |
+|---|---:|---:|
+| ihracat | 1185 | 0 |
+| ihracatımızdan | 1185 | 345 |
+
+Hazır Türkçe analizör ve özel analizör, dört örnek sözcüğü de ihracat köküne indirgemiştir. Ekli sorguda özel analizör 840 ek eşleşme, yaklaşık 3,43 kat sonuç sağlamıştır. Bu sonuç erişim kapsamını gösterir; etiketli doğruluk ölçümü değildir. Kaynak dağılımı önceki deneyle aynıdır. Yeni kanıt: `kanit/z9_ozel_analyzer.txt`.
 
 ## Z6 – MongoDB ve Servis Deposu
 
