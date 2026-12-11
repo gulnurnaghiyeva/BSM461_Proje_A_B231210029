@@ -1,0 +1,6 @@
+haberler:0:0
+haberler:1:510
+haberler:2:196
+haberler:3:212
+haberler:4:0
+haberler:5:86

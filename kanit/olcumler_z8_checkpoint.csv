@@ -1,0 +1,8 @@
+bilesen,olcum,deger,birim,notlar
+Z8_CHK,gonderilen,6500,olay,130s hiz=50/s
+Z8_CHK,kafka_toplam,6513,mesaj,tekrar=+13
+Z8_CHK,kosu1_okunan,1856,satir,"batches=[0, 1, 2, 3, 4, 5]"
+Z8_CHK,kosu2_okunan,4657,satir,"batches=[6, 7, 8, 9, 10, 11, 12]"
+Z8_CHK,toplam_okunan,6513,satir,kafka_farki=0
+Z8_CHK,s3_kapali_adet,2368,olay,2 pencere
+Z8_CHK,s3_mukerrer_satir,0,satir,pencere_bas+kaynak tekillik
