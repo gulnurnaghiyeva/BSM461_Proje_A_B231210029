@@ -1,0 +1,11 @@
+bilesen,olcum,deger,birim,notlar
+Z8,wm_kart_gonderilen,7500,olay,"Kart orani (%1 gec, max 2dk)"
+Z8,wm_kart_kafka_toplam,7517,mesaj,tekrar farki=+17
+Z8,wm_kart_spark_giren,7517,satir,A1_kaynak toplam girdi
+Z8,wm_kart_wm_dusurulen,33,satir,%0.44 dusme orani
+Z8,wm_kart_s3_kapali_adet,3005,olay,2 kapali pencere
+Z8,wm_30_gonderilen,7500,olay,"%30 gec (--gec-orani 0.3, max 2dk)"
+Z8,wm_30_kafka_toplam,7521,mesaj,tekrar farki=+21
+Z8,wm_30_spark_giren,7521,satir,A1_kaynak toplam girdi
+Z8,wm_30_wm_dusurulen,1074,satir,%14.28 dusme orani
+Z8,wm_30_s3_kapali_adet,3778,olay,4 kapali pencere
