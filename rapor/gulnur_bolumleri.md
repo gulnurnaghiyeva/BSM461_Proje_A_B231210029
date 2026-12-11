@@ -29,7 +29,7 @@ Eksik alan sayıları ham veri üzerinden hesaplanmıştır. Bir kayıt birden f
 - Korunan kayıt oranı: %99,7607
 - Elenen kayıt oranı: %0,2393
 
-Ham veriler değiştirilmeden temizleme işleminin sonuçları ölçülmüştür.
+Ham veriler değiştirilmeden temizleme işleminin sonuçları ölçülmüştür. Z10 betiği temiz kayıt sayısını ölçer; normalize edilmiş tabloyu ayrıca yazmaz. Kaynak ve kategori normalizasyonu Z7 ve Z9 işlerinde uygulanır.
 
 ### 4. Görselleştirme ve bulgular
 
@@ -40,6 +40,18 @@ Ham veriler değiştirilmeden temizleme işleminin sonuçları ölçülmüştür
 ![Elenen kayıtların nedenleri](../kanit/z10_temizleme.png)
 
 **Grafik 2:** Elenen kayıtların yaklaşık %83,12'si tekrarlanan haberlerden, %16,88'i ise geçersiz kayıtlardan oluşmaktadır. Bu sonuç, haber kimliğine dayalı tekrar kontrolünün veri kalitesi açısından önemini göstermektedir.
+
+### 4.1. Toplu analiz sorularına ilişkin ekip grafikleri
+
+Aşağıdaki grafikler Zeynep Baran'ın yerel Spark deneyinden alınmıştır; S3 üzerinde yeniden ölçülmüş sonuçlar değildir. Saatler Türkiye saatidir.
+
+![B1 – Saat ve kategori bazında yayın yoğunluğu](../kanit/batch-yerel/b1.png)
+
+**B1 bulgusu:** 14 günlük yerel sonuçta tüm kategoriler toplamında saat 09.00 dilimi 200.038, 10.00 dilimi 199.932 haber ile en yoğun iki saat dilimidir.
+
+![B2 – Kaynak ve kategori dağılımı](../kanit/batch-yerel/b2.png)
+
+**B2 bulgusu:** gazete-merkez yayınlarının %65,07'si kültür; ajans-guney yayınlarının %64,99'u ekonomi kategorisindedir. Bu, kaynakların farklı yayın profillerine sahip olduğunu gösterir.
 
 ### 5. KVKK değerlendirmesi
 
@@ -90,6 +102,8 @@ Her iki sürümde de kategori bazındaki haber sayıları korunmuş, yalnızca d
 
 Delta Lake ve normal Parquet formatlarının veri bütünlüğü açısından karşılaştırılması amacıyla kontrollü bir deney gerçekleştirilmiştir.
 
+Bu ilk kontrollü deney gerçek haber satırları yerine Spark range ile üretilen sentetik test satırlarını kullanmıştır; yönergede istenen gerçek haber verisiyle tekrar deneyinin yerine geçmez.
+
 Her iki formatta 10.000 başlangıç kaydı oluşturulmuştur. Ardından 1.000.000 yeni kayıtla overwrite işlemi başlatılmış ve yazma sırasında Ctrl+C ile kesinti uygulanmıştır.
 
 | Ölçüt | Delta Lake | Parquet |
@@ -97,7 +111,7 @@ Her iki formatta 10.000 başlangıç kaydı oluşturulmuştur. Ardından 1.000.0
 | Başlangıç kayıt sayısı | 10.000 | 10.000 |
 | Kesinti sonrası okuma | Başarılı | Başarısız |
 | Okunabilen eski kayıt | 10.000 | Belirlenemedi |
-| Veri bütünlüğü | Korundu | Korunamadı |
+| Kesinti sonrası mantıksal tablo okunabilirliği | Korundu | Korunamadı |
 
 Parquet tablosunda UNABLE_TO_INFER_SCHEMA hatası alınmıştır. Delta Lake tablosunda ise 10.000 orijinal kayıt eksiksiz okunmuştur.
 
@@ -179,7 +193,31 @@ Aynı veri setinde ihracat kelimesi kullanılarak match sorgusu gerçekleştiril
 | Türkçe analyzer | 1.185 |
 | Standard analyzer | 0 |
 
-Türkçe analizör, ihracat kelimesinin farklı eklerle kullanıldığı haber
+Türkçe analizör, ihracat kelimesinin farklı eklerle kullanıldığı haberleri bulmuştur. Standard analizör aynı sorguda sonuç döndürmemiştir. Eşleşme oranı %11,85; örnek BM25 skoru 2,9771'dir.
+
+### 5. Kaynak bazında toplama sorgusu
+
+| Kaynak | Haber sayısı |
+|---|---:|
+| ajans-kuzey | 4.602 |
+| ajans-guney | 2.004 |
+| gazete-merkez | 1.282 |
+| portal-hizli | 868 |
+| yerel-haber | 681 |
+| ekonomi-gunluk | 561 |
+| bilinmiyor | 2 |
+| Toplam | 10.000 |
+
+Ajans-kuzey örneklemin %46,02'sini oluşturmaktadır.
+
+### 6. Sonuç ve sınırlılıklar
+
+Türkçe analizör bu sorguda daha geniş eşleşme sağlamıştır. Kullanılan 10.000 kayıt rastgele seçilmemiştir; sonuçlar tüm veri setine genellenemez. Hazır Türkçe analizör ve standard analizör aynı mapping üzerinde karşılaştırılmıştır. `ihracatımızdan` biçiminin köke indirgenmesi analizör çıktısında doğrulanmıştır; doğrudan arama deneyi `ihracat` ile yapılmıştır. Etiketli doğruluk ölçümü ve dağıtık performans testi yapılmamıştır.
+
+### 7. Kanıt dosyaları
+
+- `is/z9_elasticsearch.py`
+- `kanit/z9_elasticsearch.txt`
 
 ## Z6 – MongoDB ve Servis Deposu
 
