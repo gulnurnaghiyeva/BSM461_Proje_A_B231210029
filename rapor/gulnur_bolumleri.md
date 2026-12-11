@@ -128,3 +128,55 @@ Delta Lake, işlem günlüğü ve atomik commit mekanizması sayesinde tamamlanm
 **Önerilen çözüm:** Kritik tablolarda Delta Lake kullanılması, işlem geçmişinin izlenmesi, düzenli veri bütünlüğü kontrollerinin gerçekleştirilmesi ve başarısız işlemlerin kontrollü şekilde yeniden çalıştırılması.
 
 **Sınırlılık:** Deney yerel Docker ortamında gerçekleştirilmiştir. Kesinti sonrasındaki tablo okunabilirliği ölçülmüş, fiziksel dosya kaybı ve üretim ortamındaki kurtarma süresi ayrıca ölçülmemiştir.
+
+## Z9 – Elasticsearch ve Türkçe Metin Analizi
+
+### 1. Elasticsearch kurulumu ve indeksleme
+
+Haber metinlerinin aranabilir hale getirilmesi amacıyla Elasticsearch 8.15.3 kullanılmıştır. B231210029 grup koduyla üretilen 3.000.000 haber kaydından 10.000 temiz haber seçilerek `haberler_z9` isimli indekse aktarılmıştır.
+
+Yerel çalışma ortamının kaynak tüketimini sınırlamak amacıyla arama deneyi 10.000 kayıt üzerinden gerçekleştirilmiştir.
+
+| Ölçüt | Sonuç |
+|---|---:|
+| Başarılı indeksleme | 10.000 |
+| Hatalı indeksleme | 0 |
+| Toplam indeks kaydı | 10.000 |
+| Başarı oranı | %100 |
+
+### 2. Mapping tasarımı
+
+| Alan | Veri tipi |
+|---|---|
+| haber_id | keyword |
+| olay_zamani | date |
+| kaynak | keyword |
+| kategori | keyword |
+| baslik | text |
+| metin | text |
+
+Başlık ve metin alanlarında Türkçe analizör kullanılmış, karşılaştırma amacıyla standard analizörlü alt alanlar oluşturulmuştur. Yerel ortamda bir shard ve sıfır replica kullanılmıştır.
+
+### 3. Türkçe ve standard analizör karşılaştırması
+
+Analizörlerin Türkçe ekler üzerindeki etkisini incelemek amacıyla dört farklı kelime biçimi test edilmiştir.
+
+| Girdi | Standard analyzer | Türkçe analyzer |
+|---|---|---|
+| ihracat | ihracat | ihracat |
+| ihracattaki | ihracattaki | ihracat |
+| ihracatların | ihracatların | ihracat |
+| ihracatımızdan | ihracatımızdan | ihracat |
+
+Standard analizör kelimelerin eklerini korurken Türkçe analizör dört kelimeyi de aynı köke indirgemiştir.
+
+### 4. Metin arama deneyi
+
+Aynı veri setinde ihracat kelimesi kullanılarak match sorgusu gerçekleştirilmiştir.
+
+| Analizör | Eşleşen haber sayısı |
+|---|---:|
+| Türkçe analyzer | 1.185 |
+| Standard analyzer | 0 |
+
+Türkçe analizör, ihracat kelimesinin farklı eklerle kullanıldığı haber
